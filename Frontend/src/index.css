@@ -2709,3 +2709,401 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   CAMPULSE — ILLUSTRATED FLOATING NAVBAR
+========================================= */
+
+.campulse-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 13px clamp(14px, 4vw, 55px);
+  box-sizing: border-box;
+  background: var(--nav-page-bg, #f7f6ef);
+  transition: background .3s ease;
+}
+
+.campulse-navbar {
+  max-width: 1450px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 10px 17px 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fffef9;
+  border: 1px solid #e7e3d7;
+  border-radius: 12px;
+  box-shadow: 0 7px 25px #26362b0b;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.campulse-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #27352d;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.campulse-brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #f1eddf;
+  border-radius: 10px;
+  transition: transform .3s ease;
+}
+
+.campulse-brand:hover .campulse-brand-icon {
+  transform: rotate(-7deg) translateY(-2px);
+}
+
+.campulse-brand-icon svg {
+  width: 35px;
+  height: 35px;
+}
+
+.campulse-brand-text {
+  font-size: 19px;
+  font-weight: 950;
+  letter-spacing: 1.2px;
+  line-height: 1;
+}
+
+.campulse-brand-period {
+  color: #c38c54;
+}
+
+.campulse-brand-text small {
+  display: block;
+  margin-top: 6px;
+  color: #858578;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.campulse-nav-content,
+.campulse-nav-links,
+.campulse-nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.campulse-nav-content {
+  gap: clamp(15px, 2.5vw, 38px);
+}
+
+.campulse-nav-links {
+  gap: 5px;
+}
+
+.campulse-nav-link {
+  position: relative;
+  padding: 12px 13px;
+  color: #77786d;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 750;
+  border-radius: 7px;
+  transition: color .2s ease, background .2s ease;
+}
+
+.campulse-nav-link:hover {
+  color: #304d3e;
+  background: #f3f2e9;
+}
+
+.campulse-nav-link.active {
+  color: #304d3e;
+  background: #eff0e6;
+}
+
+.campulse-nav-dot {
+  width: 5px;
+  height: 5px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: #c38c54;
+}
+
+.campulse-nav-actions {
+  gap: 13px;
+}
+
+.campulse-theme-toggle {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e4e1d6;
+  border-radius: 50%;
+  background: #f7f6ef;
+  color: #4c5948;
+  cursor: pointer;
+  font-size: 19px;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.campulse-theme-toggle:hover {
+  transform: rotate(20deg);
+  background: #eee9d9;
+}
+
+.campulse-login-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 19px;
+  border-radius: 30px;
+  background: #304d3e;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.campulse-login-button:hover {
+  transform: translateY(-3px);
+  background: #466650;
+}
+
+.campulse-login-button span {
+  font-size: 16px;
+}
+
+.campulse-user-area {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.campulse-user-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9c46a;
+  color: #27352d;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.campulse-user-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #304d3e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.campulse-logout-button {
+  border: 1px solid #e4e1d6;
+  border-radius: 25px;
+  background: transparent;
+  color: #77786d;
+  padding: 10px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.campulse-logout-button:hover {
+  background: #304d3e;
+  color: white;
+}
+
+.campulse-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e4e1d6;
+  border-radius: 8px;
+  background: #f7f6ef;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.campulse-menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  margin: 4px auto;
+  background: #304d3e;
+  border-radius: 3px;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.campulse-menu-toggle.is-open span:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.campulse-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.campulse-menu-toggle.is-open span:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* DARK THEME */
+
+body.dark-mode .campulse-nav-wrap {
+  --nav-page-bg: #1c2520;
+}
+
+body.dark-mode .campulse-navbar {
+  background: #26332b;
+  border-color: #3b493e;
+}
+
+body.dark-mode .campulse-brand,
+body.dark-mode .campulse-user-name {
+  color: #f3f0e5;
+}
+
+body.dark-mode .campulse-brand-icon,
+body.dark-mode .campulse-theme-toggle,
+body.dark-mode .campulse-menu-toggle {
+  background: #35463a;
+  border-color: #4b5a4c;
+  color: #f3f0e5;
+}
+
+body.dark-mode .campulse-nav-link {
+  color: #c0c7bb;
+}
+
+body.dark-mode .campulse-nav-link:hover,
+body.dark-mode .campulse-nav-link.active {
+  background: #3a4b3d;
+  color: #f4e6bd;
+}
+
+body.dark-mode .campulse-theme-toggle:hover {
+  background: #455846;
+}
+
+body.dark-mode .campulse-logout-button {
+  border-color: #506052;
+  color: #e1e4d9;
+}
+
+body.dark-mode .campulse-logout-button:hover {
+  background: #e9c46a;
+  color: #27352d;
+}
+
+body.dark-mode .campulse-menu-toggle span {
+  background: #f3f0e5;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .campulse-nav-wrap {
+    padding: 10px 15px;
+  }
+
+  .campulse-navbar {
+    position: relative;
+    min-height: 67px;
+    padding: 9px 13px;
+  }
+
+  .campulse-menu-toggle {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .campulse-nav-content {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 17px;
+    padding: 18px;
+    border: 1px solid #e7e3d7;
+    border-radius: 12px;
+    background: #fffef9;
+    box-shadow: 0 14px 30px #26362b15;
+  }
+
+  .campulse-nav-content.menu-open {
+    display: flex;
+    animation: campulse-menu-appear .22s ease both;
+  }
+
+  .campulse-nav-links {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .campulse-nav-link {
+    padding: 14px;
+  }
+
+  .campulse-nav-actions {
+    justify-content: space-between;
+    border-top: 1px solid #e7e3d7;
+    padding-top: 15px;
+  }
+
+  body.dark-mode .campulse-nav-content {
+    background: #26332b;
+    border-color: #3b493e;
+  }
+
+  body.dark-mode .campulse-nav-actions {
+    border-color: #3b493e;
+  }
+}
+
+@keyframes campulse-menu-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .campulse-brand-text {
+    font-size: 16px;
+  }
+
+  .campulse-brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .campulse-brand-icon svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .campulse-user-name {
+    max-width: 85px;
+  }
+}
