@@ -3829,3 +3829,95 @@ body.dark-mode .campulse-menu-toggle span {
     padding: 23px 18px;
   }
 }
+
+/* =========================================
+   CAMPULSE REGISTER PAGE
+========================================= */
+
+.camp-register-page {
+  padding-top: 45px;
+  padding-bottom: 45px;
+}
+
+.camp-register-card {
+  padding-top: 30px;
+  padding-bottom: 28px;
+}
+
+.camp-register-card .camp-login-card-top {
+  margin-bottom: 20px;
+}
+
+.camp-register-card h2 {
+  font-size: 31px;
+}
+
+.camp-register-card .camp-login-subtitle {
+  margin-bottom: 19px;
+}
+
+.camp-register-card .camp-login-form {
+  gap: 8px;
+}
+
+.camp-register-card .camp-login-form label {
+  margin-top: 4px;
+}
+
+.camp-register-card .camp-login-form input {
+  height: 44px;
+}
+
+.camp-register-card .camp-login-submit {
+  margin-top: 10px;
+  min-height: 47px;
+}
+
+.camp-register-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: #edf5e9;
+  color: #426b55;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.camp-register-success span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #426b55;
+  color: white;
+  font-weight: 800;
+}
+
+@media (min-width: 901px) {
+  .camp-register-page .camp-login-layout {
+    grid-template-columns: 1fr 440px;
+    gap: 75px;
+  }
+
+  .camp-register-page .camp-login-art {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 700px) {
+  .camp-register-page {
+    padding-top: 35px;
+  }
+
+  .camp-register-page .camp-login-art {
+    max-width: 220px;
+  }
+
+  .camp-register-card {
+    padding: 25px 21px;
+  }
+}
