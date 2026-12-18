@@ -3921,3 +3921,2362 @@ body.dark-mode .campulse-menu-toggle span {
     padding: 25px 21px;
   }
 }
+
+/* =========================================
+   CAMPULSE EVENT PASSBOOK
+========================================= */
+
+.camp-passbook-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 75px 7% 45px;
+  background: #f7f5ed;
+  color: #292e28;
+}
+
+.passbook-decoration {
+  position: absolute;
+  color: #e3b66e;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.passbook-decoration-one {
+  top: 95px;
+  right: 8%;
+  font-size: 65px;
+  animation: login-spin 20s linear infinite;
+}
+
+.passbook-decoration-two {
+  top: 390px;
+  left: 3%;
+  font-size: 35px;
+}
+
+/* HEADER */
+
+.passbook-header {
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  align-items: center;
+  gap: 50px;
+}
+
+.passbook-header-text {
+  position: relative;
+  z-index: 1;
+}
+
+.passbook-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #60775b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.passbook-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d99a42;
+}
+
+.passbook-header h1 {
+  margin: 23px 0 17px;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: .99;
+  letter-spacing: -4px;
+  font-weight: 850;
+}
+
+.passbook-header h1 em {
+  color: #d47e55;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.passbook-header-text > p {
+  max-width: 440px;
+  color: #7c7d72;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.passbook-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-top: 20px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #426b55;
+  color: white;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.passbook-explore-btn:hover {
+  background: #345640;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(66, 107, 85, .18);
+}
+
+.passbook-explore-btn span {
+  font-size: 18px;
+}
+
+/* HERO ART */
+
+.passbook-hero-art {
+  height: 340px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.passbook-art-circle {
+  position: absolute;
+  width: 275px;
+  height: 275px;
+  border-radius: 50%;
+  background: #f1dfa9;
+}
+
+.passbook-art-ticket {
+  position: relative;
+  z-index: 1;
+  width: 185px;
+  height: 245px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffdf5;
+  border: 2px solid #3e5140;
+  border-radius: 13px;
+  box-shadow: 10px 12px 0 #d87852;
+  transform: rotate(-8deg);
+  animation: passbook-ticket-float 4s ease-in-out infinite;
+}
+
+.art-ticket-star {
+  color: #d87852;
+  font-size: 25px;
+}
+
+.art-ticket-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 850;
+}
+
+.passbook-art-ticket strong {
+  text-align: center;
+  font-size: 38px;
+  line-height: .95;
+  letter-spacing: -2px;
+}
+
+.art-ticket-bottom {
+  color: #6c765e;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.passbook-art-sticker {
+  position: absolute;
+  z-index: 2;
+  right: -5px;
+  bottom: 45px;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #426b55;
+  color: white;
+  transform: rotate(9deg);
+  box-shadow: 0 7px 20px rgba(0,0,0,.12);
+}
+
+.passbook-art-sticker span {
+  font-size: 20px;
+}
+
+.passbook-art-sticker strong {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.passbook-art-sparkle {
+  position: absolute;
+  top: 18px;
+  right: 35px;
+  font-size: 36px;
+  color: #d87852;
+}
+
+@keyframes passbook-ticket-float {
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-5deg) translateY(-9px);
+  }
+}
+
+/* SUMMARY */
+
+.passbook-summary {
+  max-width: 1120px;
+  margin: 30px auto 75px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  border-top: 1px solid #e5dfd0;
+  border-bottom: 1px solid #e5dfd0;
+}
+
+.passbook-summary > div:first-child,
+.passbook-summary > div:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.passbook-summary-number {
+  color: #426b55;
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+.passbook-summary-label {
+  color: #85867b;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.passbook-summary-divider {
+  width: 1px;
+  height: 43px;
+  background: #ded8c9;
+}
+
+.passbook-summary-note {
+  margin-left: auto;
+  color: #8a897c;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.passbook-summary-note span {
+  margin-right: 8px;
+  color: #d87852;
+  font-size: 18px;
+}
+
+/* SECTION HEADING */
+
+.passbook-events {
+  max-width: 1120px;
+  margin: auto;
+}
+
+.passbook-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+}
+
+.passbook-section-heading h2 {
+  margin: 10px 0 0;
+  font-size: 34px;
+  letter-spacing: -1.5px;
+}
+
+.passbook-section-heading h2 span {
+  color: #d87852;
+}
+
+.passbook-count {
+  padding: 9px 14px;
+  border-radius: 30px;
+  background: #e9eddf;
+  color: #557151;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+/* TICKET GRID */
+
+.passbook-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.passbook-ticket {
+  --ticket-index: 0;
+  position: relative;
+  min-width: 0;
+  padding: 25px 25px 20px;
+  overflow: hidden;
+  border: 1px solid #e6e0d3;
+  border-radius: 15px;
+  background: #fffefa;
+  box-shadow: 0 8px 25px rgba(65, 57, 39, .045);
+  animation: passbook-card-in .55s ease both;
+  animation-delay: calc(var(--ticket-index) * 100ms);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.passbook-ticket:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 32px rgba(65, 57, 39, .09);
+}
+
+@keyframes passbook-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.ticket-top-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ticket-brand {
+  color: #426b55;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.ticket-brand span {
+  color: #d87852;
+}
+
+.ticket-category {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 30px;
+  background: #f3eee1;
+  color: #82775e;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .8px;
+  overflow-wrap: anywhere;
+}
+
+.ticket-number {
+  color: #a4a092;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ticket-content {
+  min-height: 130px;
+  padding-top: 20px;
+}
+
+.ticket-content h3 {
+  margin: 0;
+  color: #2d382e;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ticket-description {
+  margin: 10px 0 0;
+  color: #85857c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 12px;
+  padding: 18px 0;
+  border-top: 1px dashed #d8d2c4;
+}
+
+.ticket-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ticket-details span {
+  color: #9a998e;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+
+.ticket-details strong {
+  color: #424b40;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ticket-perforation {
+  position: relative;
+  height: 1px;
+  margin: 4px -25px 17px;
+  border-top: 1px dashed #d8d2c4;
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #f7f5ed;
+  border: 1px solid #e6e0d3;
+}
+
+.ticket-perforation::before {
+  left: -12px;
+}
+
+.ticket-perforation::after {
+  right: -12px;
+}
+
+/* TICKET FOOTER */
+
+.ticket-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticket-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticket-check {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9f0e5;
+  color: #426b55;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.ticket-confirmation > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-confirmation strong {
+  color: #426b55;
+  font-size: 10px;
+  letter-spacing: .8px;
+}
+
+.ticket-confirmation small {
+  color: #a09f93;
+  font-size: 8px;
+  letter-spacing: .5px;
+}
+
+.ticket-barcode {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ticket-barcode span {
+  width: 2px;
+  background: #454b40;
+}
+
+/* EMPTY STATE */
+
+.passbook-empty {
+  max-width: 570px;
+  margin: 20px auto 80px;
+  padding: 50px 35px;
+  text-align: center;
+  border: 1px solid #e7e0d2;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 12px 35px rgba(65, 57, 39, .05);
+}
+
+.empty-ticket-art {
+  width: 115px;
+  height: 145px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  border: 2px solid #426b55;
+  border-radius: 9px;
+  background: #f8f1dd;
+  color: #426b55;
+  transform: rotate(-6deg);
+  box-shadow: 7px 7px 0 #e5c58a;
+}
+
+.empty-ticket-art span {
+  font-size: 21px;
+}
+
+.empty-ticket-art strong {
+  font-size: 25px;
+  line-height: .9;
+}
+
+.empty-ticket-art small {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.passbook-empty h2 {
+  margin: 15px 0 10px;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+.passbook-empty > p {
+  max-width: 410px;
+  margin: auto;
+  color: #85857c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.passbook-empty .passbook-explore-btn {
+  margin-top: 25px;
+}
+
+.passbook-message {
+  max-width: 600px;
+  margin: 20px auto 70px;
+  padding: 25px;
+  border-radius: 14px;
+  background: #fffefa;
+}
+
+.passbook-error {
+  border: 1px solid #edc9bc;
+  color: #a34d38;
+}
+
+.passbook-message p {
+  font-size: 13px;
+}
+
+.passbook-message button {
+  border: none;
+  background: transparent;
+  color: #426b55;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* LOADING */
+
+.passbook-loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  color: #66765d;
+  font-size: 13px;
+}
+
+.passbook-spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #e4dfd1;
+  border-top-color: #426b55;
+  border-radius: 50%;
+  animation: passbook-spin .8s linear infinite;
+}
+
+@keyframes passbook-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* FOOTER */
+
+.passbook-footer {
+  max-width: 1120px;
+  margin: 85px auto 0;
+  padding-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #e5dfd0;
+}
+
+.passbook-footer span {
+  color: #d87852;
+  font-size: 17px;
+}
+
+.passbook-footer p {
+  color: #8a897c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .camp-passbook-page {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .passbook-header {
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+  }
+
+  .passbook-art-circle {
+    width: 230px;
+    height: 230px;
+  }
+
+  .passbook-ticket-grid {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  .camp-passbook-page {
+    padding: 45px 20px 35px;
+  }
+
+  .passbook-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .passbook-header-text > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .passbook-header h1 {
+    font-size: 53px;
+  }
+
+  .passbook-hero-art {
+    height: 280px;
+    max-width: 350px;
+    margin: auto;
+  }
+
+  .passbook-summary {
+    margin: 20px auto 55px;
+    padding: 20px 5px;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .passbook-summary-number {
+    font-size: 27px;
+  }
+
+  .passbook-summary-label {
+    font-size: 8px;
+  }
+
+  .passbook-summary-note {
+    display: none !important;
+  }
+
+  .passbook-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .passbook-section-heading h2 {
+    font-size: 28px;
+  }
+
+  .passbook-empty {
+    padding: 40px 20px;
+  }
+
+  .passbook-footer {
+    margin-top: 55px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passbook-art-ticket,
+  .passbook-spinner,
+  .passbook-decoration-one,
+  .passbook-ticket {
+    animation: none;
+  }
+}
+
+/* =========================================
+   CAMPULSE ADMIN DASHBOARD
+========================================= */
+
+.camp-admin-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 65px 7% 40px;
+  background: #f7f5ed;
+  color: #292e28;
+}
+
+/* HERO */
+
+.camp-admin-hero {
+  max-width: 1150px;
+  margin: 0 auto 45px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  align-items: center;
+  gap: 45px;
+}
+
+.camp-admin-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.camp-admin-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #60775b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.camp-admin-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d99a42;
+}
+
+.camp-admin-hero h1 {
+  margin: 22px 0 17px;
+  font-size: clamp(48px, 6vw, 75px);
+  line-height: .98;
+  letter-spacing: -4px;
+  font-weight: 850;
+}
+
+.camp-admin-hero h1 em {
+  color: #d47e55;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.camp-admin-hero-copy > p {
+  max-width: 470px;
+  color: #7c7d72;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.camp-admin-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 46px;
+  margin-top: 15px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #426b55;
+  color: white;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.camp-admin-primary:hover:not(:disabled) {
+  background: #345640;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(66, 107, 85, .18);
+}
+
+.camp-admin-primary span {
+  font-size: 18px;
+}
+
+.camp-admin-primary:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* HERO ILLUSTRATION */
+
+.camp-admin-hero-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.admin-illustration {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  animation: admin-float 4s ease-in-out infinite;
+}
+
+.admin-art-note {
+  position: absolute;
+  right: -5px;
+  bottom: 12px;
+  padding: 9px 13px;
+  border-radius: 6px;
+  background: #fffefa;
+  color: #60775b;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  transform: rotate(4deg);
+  box-shadow: 0 5px 15px rgba(0,0,0,.06);
+}
+
+@keyframes admin-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* STATS */
+
+.camp-admin-stats {
+  max-width: 1150px;
+  margin: 0 auto 75px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.camp-admin-stat {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #e8e2d5;
+  border-radius: 14px;
+  background: #fffefa;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.camp-admin-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(65, 57, 39, .07);
+}
+
+.admin-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #8a897c;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.admin-stat-icon {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9f0e5;
+  color: #426b55;
+  font-size: 17px;
+}
+
+.camp-admin-stat > strong {
+  display: block;
+  margin-top: 17px;
+  color: #354b39;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.camp-admin-stat > p {
+  margin: 9px 0 0;
+  color: #969589;
+  font-size: 11px;
+}
+
+.stat-orange .admin-stat-icon {
+  background: #f9e9df;
+  color: #c66f4b;
+}
+
+.stat-yellow .admin-stat-icon {
+  background: #f7f0d9;
+  color: #b58a35;
+}
+
+.stat-blue .admin-stat-icon {
+  background: #e9edf7;
+  color: #5973a3;
+}
+
+/* SECTION HEADINGS */
+
+.camp-admin-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.camp-admin-section-heading h2 {
+  margin: 9px 0 0;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.camp-admin-section-heading h2 > span {
+  color: #d87852;
+}
+
+.camp-admin-count {
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #e9eddf;
+  color: #557151;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* FORM SECTION */
+
+.camp-admin-form-section {
+  max-width: 1150px;
+  margin: 0 auto 75px;
+  padding: 30px;
+  border: 1px solid #e6dfd0;
+  border-radius: 17px;
+  background: #fffefa;
+  box-shadow: 0 10px 30px rgba(65, 57, 39, .045);
+  animation: admin-form-in .3s ease both;
+}
+
+@keyframes admin-form-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.camp-admin-close {
+  width: 37px;
+  height: 37px;
+  border: 1px solid #e8e2d5;
+  border-radius: 50%;
+  background: #f7f5ed;
+  color: #6e7568;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.camp-admin-close:hover {
+  background: #f9e9df;
+  color: #b84d35;
+}
+
+.camp-admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.camp-admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #495146;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.camp-admin-form input,
+.camp-admin-form select,
+.camp-admin-form textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #e5e1d6;
+  border-radius: 9px;
+  background: #fff;
+  color: #343c33;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.camp-admin-form input:focus,
+.camp-admin-form select:focus,
+.camp-admin-form textarea:focus {
+  border-color: #688b6e;
+  box-shadow: 0 0 0 3px rgba(104, 139, 110, .1);
+}
+
+.camp-admin-form input::placeholder,
+.camp-admin-form textarea::placeholder {
+  color: #aaa99f;
+}
+
+.camp-admin-full-field {
+  grid-column: 1 / -1;
+}
+
+.camp-admin-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.camp-admin-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.camp-admin-form-actions .camp-admin-primary {
+  margin-top: 0;
+}
+
+.camp-admin-secondary {
+  min-height: 45px;
+  padding: 11px 18px;
+  border: 1px solid #e5e1d6;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #73776c;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* EVENT MANAGEMENT */
+
+.camp-admin-events {
+  max-width: 1150px;
+  margin: 0 auto 80px;
+}
+
+.camp-admin-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.camp-admin-event-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e7e0d2;
+  border-radius: 15px;
+  background: #fffefa;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.camp-admin-event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(65, 57, 39, .07);
+}
+
+.admin-event-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-event-category {
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: #f2eee2;
+  color: #7b735f;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .7px;
+}
+
+.admin-event-status {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.admin-event-status.available {
+  color: #557b59;
+}
+
+.admin-event-status.full {
+  color: #c66b4b;
+}
+
+.camp-admin-event-card h3 {
+  margin: 18px 0 9px;
+  color: #303b30;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.admin-event-date {
+  color: #818276;
+  font-size: 12px;
+}
+
+.admin-event-date span {
+  color: #d87852;
+  padding: 0 4px;
+}
+
+.admin-event-venue {
+  color: #89897e;
+  font-size: 11px;
+}
+
+.admin-event-venue span {
+  color: #d87852;
+  margin-right: 5px;
+  font-size: 16px;
+}
+
+.admin-capacity-block {
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px dashed #ded8c9;
+}
+
+.admin-capacity-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-capacity-label span {
+  color: #99978b;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .8px;
+}
+
+.admin-capacity-label strong {
+  color: #536b51;
+  font-size: 11px;
+}
+
+.admin-capacity-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eeeade;
+}
+
+.admin-capacity-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #73916a;
+  transition: width .4s ease;
+}
+
+.admin-event-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.admin-edit-action,
+.admin-delete-action {
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.admin-edit-action {
+  border: 1px solid #dce5d7;
+  background: #edf2e9;
+  color: #426b55;
+}
+
+.admin-edit-action:hover {
+  background: #426b55;
+  color: white;
+}
+
+.admin-delete-action {
+  border: 1px solid #f0d8cf;
+  background: #fff3ee;
+  color: #b85d45;
+}
+
+.admin-delete-action:hover {
+  background: #d87852;
+  color: white;
+}
+
+/* REGISTRATION TABLE */
+
+.camp-admin-registrations {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.registration-heading {
+  margin-bottom: 25px;
+}
+
+.camp-admin-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  margin-bottom: 22px;
+  padding: 0 14px;
+  border: 1px solid #e5e0d4;
+  border-radius: 10px;
+  background: #fffefa;
+}
+
+.camp-admin-search > span {
+  color: #819077;
+  font-size: 24px;
+}
+
+.camp-admin-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #343c33;
+  font-size: 12px;
+}
+
+.camp-admin-search input::placeholder {
+  color: #aaa99f;
+}
+
+.camp-admin-search button {
+  border: none;
+  background: transparent;
+  color: #8b897f;
+  cursor: pointer;
+}
+
+.camp-admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e7e0d2;
+  border-radius: 13px;
+  background: #fffefa;
+}
+
+.camp-admin-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.camp-admin-table thead {
+  background: #efeee5;
+}
+
+.camp-admin-table th {
+  padding: 16px 14px;
+  color: #777c6e;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.camp-admin-table td {
+  padding: 15px 14px;
+  border-top: 1px solid #eeeade;
+  color: #77796f;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.camp-admin-table tbody tr {
+  transition: background .2s;
+}
+
+.camp-admin-table tbody tr:hover {
+  background: #faf8f0;
+}
+
+.admin-student-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #343c33;
+}
+
+.admin-student-name > span {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9f0e5;
+  color: #426b55;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.admin-student-name strong {
+  font-size: 11px;
+}
+
+.admin-table-event {
+  color: #557151;
+  font-weight: 750;
+}
+
+.camp-admin-empty {
+  padding: 45px 20px;
+  border: 1px dashed #ded8c9;
+  border-radius: 14px;
+  background: rgba(255, 254, 250, .7);
+  text-align: center;
+}
+
+.camp-admin-empty > span {
+  color: #d87852;
+  font-size: 30px;
+}
+
+.camp-admin-empty h3 {
+  margin: 10px 0 7px;
+  color: #3b463a;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.camp-admin-empty p {
+  color: #8a897e;
+  font-size: 12px;
+}
+
+.admin-no-results {
+  margin-top: 10px;
+}
+
+/* FOOTER */
+
+.camp-admin-footer {
+  max-width: 1150px;
+  margin: 80px auto 0;
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-top: 1px solid #e5dfd0;
+}
+
+.camp-admin-footer span {
+  color: #d87852;
+  font-size: 17px;
+}
+
+.camp-admin-footer p {
+  color: #89887c;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .camp-admin-page {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .camp-admin-hero {
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+  }
+
+  .camp-admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .camp-admin-page {
+    padding: 40px 18px 30px;
+  }
+
+  .camp-admin-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .camp-admin-hero-copy > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .camp-admin-hero-art {
+    min-height: 240px;
+  }
+
+  .admin-illustration {
+    max-width: 300px;
+  }
+
+  .admin-art-note {
+    right: 4%;
+    bottom: 0;
+  }
+
+  .camp-admin-stats {
+    gap: 10px;
+    margin-bottom: 55px;
+  }
+
+  .camp-admin-stat {
+    padding: 16px;
+  }
+
+  .camp-admin-stat > strong {
+    font-size: 32px;
+  }
+
+  .admin-stat-top {
+    font-size: 8px;
+  }
+
+  .camp-admin-section-heading {
+    align-items: flex-start;
+  }
+
+  .camp-admin-section-heading h2 {
+    font-size: 28px;
+  }
+
+  .camp-admin-form-section {
+    padding: 22px 17px;
+  }
+
+  .camp-admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-admin-full-field,
+  .camp-admin-form-actions {
+    grid-column: auto;
+  }
+
+  .camp-admin-event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-admin-footer {
+    margin-top: 55px;
+  }
+}
+
+@media (max-width: 380px) {
+  .camp-admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-admin-section-heading h2 {
+    font-size: 25px;
+  }
+
+  .camp-admin-count {
+    font-size: 8px;
+    padding: 7px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-illustration,
+  .camp-admin-form-section {
+    animation: none;
+  }
+}
+
+/* =========================================
+   CAMPULSE - MY REGISTRATIONS / PASSBOOK
+========================================= */
+
+.camp-passbook-page {
+  --passbook-ink: #252c25;
+  --passbook-muted: #777b70;
+  --passbook-cream: #f8f6ed;
+  --passbook-green: #315b43;
+  --passbook-orange: #e98b54;
+  --passbook-line: #e5e1d5;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 65px 7% 35px;
+  color: var(--passbook-ink);
+  background: var(--passbook-cream);
+  isolation: isolate;
+}
+
+.passbook-decoration {
+  position: absolute;
+  z-index: -1;
+  color: #e8b47d;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: passbookFloat 5s ease-in-out infinite;
+}
+
+.passbook-decoration-one {
+  top: 150px;
+  right: 8%;
+  font-size: 55px;
+}
+
+.passbook-decoration-two {
+  top: 520px;
+  left: 3%;
+  font-size: 40px;
+  animation-delay: 1.5s;
+}
+
+.passbook-header {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 45px 0 55px;
+}
+
+.passbook-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--passbook-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.passbook-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--passbook-orange);
+}
+
+.passbook-header h1 {
+  margin: 22px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6.5vw, 82px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -4px;
+}
+
+.passbook-header h1 em {
+  color: var(--passbook-green);
+  font-weight: 500;
+}
+
+.passbook-header-text > p {
+  max-width: 430px;
+  color: var(--passbook-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.passbook-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 22px;
+  padding: 15px 22px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--passbook-green);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.passbook-explore-btn:hover {
+  background: #244532;
+  transform: translateY(-4px);
+}
+
+.passbook-explore-btn span {
+  font-size: 19px;
+}
+
+.passbook-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+}
+
+.passbook-art-circle {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: #e9e5d4;
+  animation: passbookBreathe 5s ease-in-out infinite;
+}
+
+.passbook-art-ticket {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 205px;
+  height: 265px;
+  border: 2px dashed #f5d8b5;
+  border-radius: 12px;
+  background: var(--passbook-green);
+  color: #fff7e8;
+  box-shadow: 13px 17px 0 #d8b68e;
+  transform: rotate(-7deg);
+  animation: passbookTicketFloat 4s ease-in-out infinite;
+}
+
+.art-ticket-star {
+  color: #f5bd77;
+  font-size: 31px;
+}
+
+.art-ticket-label {
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.passbook-art-ticket strong {
+  margin: 18px 0;
+  font-family: Georgia, serif;
+  font-size: 43px;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.art-ticket-bottom {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.passbook-art-sticker {
+  position: absolute;
+  right: 2%;
+  bottom: 30px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #e98b54;
+  color: white;
+  text-align: center;
+  transform: rotate(10deg);
+}
+
+.passbook-art-sticker span {
+  font-size: 22px;
+}
+
+.passbook-art-sticker strong {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.05;
+}
+
+.passbook-art-sparkle {
+  position: absolute;
+  top: 30px;
+  left: 12%;
+  color: #df9b5e;
+  font-size: 34px;
+  animation: passbookSpin 12s linear infinite;
+}
+
+/* SUMMARY */
+
+.passbook-summary {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  max-width: 1250px;
+  margin: 0 auto 75px;
+  padding: 27px 35px;
+  border-top: 1px solid var(--passbook-line);
+  border-bottom: 1px solid var(--passbook-line);
+}
+
+.passbook-summary > div:first-child,
+.passbook-summary > div:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.passbook-summary-number {
+  color: var(--passbook-green);
+  font-family: Georgia, serif;
+  font-size: 39px;
+}
+
+.passbook-summary-label {
+  color: var(--passbook-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.passbook-summary-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--passbook-line);
+}
+
+.passbook-summary-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--passbook-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.passbook-summary-note span {
+  color: var(--passbook-orange);
+  font-size: 22px;
+}
+
+/* SECTION HEADING */
+
+.passbook-events {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.passbook-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.passbook-section-heading h2,
+.passbook-empty h2 {
+  margin: 12px 0 0;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.passbook-section-heading h2 span {
+  color: var(--passbook-orange);
+}
+
+.passbook-count {
+  padding: 10px 15px;
+  border: 1px solid var(--passbook-line);
+  border-radius: 30px;
+  color: var(--passbook-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* EVENT TICKETS */
+
+.passbook-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.passbook-ticket {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  border: 1px solid #e7e2d5;
+  border-radius: 8px;
+  background: #fffdf7;
+  box-shadow: 0 8px 25px rgba(48, 53, 39, 0.045);
+  animation: passbookReveal 0.7s both;
+  animation-delay: calc(var(--ticket-index, 0) * 100ms);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.passbook-ticket:hover {
+  transform: translateY(-7px) rotate(-0.3deg);
+  box-shadow: 0 17px 35px rgba(48, 53, 39, 0.10);
+}
+
+.ticket-top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #dcd6c8;
+}
+
+.ticket-top-left {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ticket-brand {
+  color: var(--passbook-green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.ticket-brand span {
+  color: var(--passbook-orange);
+}
+
+.ticket-category {
+  color: #999486;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ticket-number {
+  color: #999486;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ticket-content {
+  padding: 23px 0;
+}
+
+.ticket-content h3 {
+  margin: 0 0 10px;
+  color: var(--passbook-ink);
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.ticket-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--passbook-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 12px;
+  padding: 19px 0;
+  border-top: 1px solid #eee9de;
+}
+
+.ticket-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ticket-details span {
+  color: #999486;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ticket-details strong {
+  overflow-wrap: anywhere;
+  color: var(--passbook-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ticket-perforation {
+  position: relative;
+  height: 1px;
+  margin: 8px -27px 20px;
+  border-top: 1px dashed #dcd6c8;
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  position: absolute;
+  top: -11px;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #e7e2d5;
+  border-radius: 50%;
+  background: var(--passbook-cream);
+  content: "";
+}
+
+.ticket-perforation::before {
+  left: -11px;
+}
+
+.ticket-perforation::after {
+  right: -11px;
+}
+
+.ticket-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ticket-check {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #e3eddf;
+  color: var(--passbook-green);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.ticket-confirmation div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-confirmation strong {
+  color: var(--passbook-green);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ticket-confirmation small {
+  color: #999486;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+}
+
+.ticket-barcode {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 30px;
+}
+
+.ticket-barcode span {
+  display: block;
+  width: 2px;
+  background: #555b4e;
+}
+
+/* EMPTY / ERROR / LOADING */
+
+.passbook-empty {
+  max-width: 650px;
+  margin: 30px auto 80px;
+  padding: 55px 30px;
+  border: 1px dashed #d9d3c4;
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.65);
+  text-align: center;
+}
+
+.empty-ticket-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 135px;
+  height: 165px;
+  margin: 0 auto 30px;
+  border: 2px dashed #f5d8b5;
+  border-radius: 9px;
+  background: var(--passbook-green);
+  color: white;
+  transform: rotate(-5deg);
+  box-shadow: 7px 9px 0 #d8b68e;
+}
+
+.empty-ticket-art span {
+  color: #f5bd77;
+  font-size: 25px;
+}
+
+.empty-ticket-art strong {
+  margin: 8px 0;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 0.9;
+}
+
+.empty-ticket-art small {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.passbook-empty h2 {
+  font-size: 37px;
+}
+
+.passbook-empty > p {
+  max-width: 440px;
+  margin: 15px auto;
+  color: var(--passbook-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.passbook-message {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.passbook-error {
+  border: 1px solid #e8c4b9;
+  background: #fff3ef;
+  color: #853c2d;
+}
+
+.passbook-error p {
+  font-size: 13px;
+}
+
+.passbook-error button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #853c2d;
+  color: white;
+  cursor: pointer;
+}
+
+.passbook-loading {
+  display: flex;
+  min-height: 65vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--passbook-muted);
+  font-size: 14px;
+}
+
+.passbook-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #e5e1d5;
+  border-top-color: var(--passbook-green);
+  border-radius: 50%;
+  animation: passbookSpin 0.8s linear infinite;
+}
+
+/* FOOTER */
+
+.passbook-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 75px auto 0;
+  padding: 25px 0 10px;
+  border-top: 1px solid var(--passbook-line);
+  color: var(--passbook-muted);
+  text-align: center;
+}
+
+.passbook-footer p {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.passbook-footer span {
+  color: var(--passbook-orange);
+}
+
+/* ANIMATIONS */
+
+@keyframes passbookFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+@keyframes passbookBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes passbookTicketFloat {
+  0%, 100% { transform: translateY(0) rotate(-7deg); }
+  50% { transform: translateY(-12px) rotate(-4deg); }
+}
+
+@keyframes passbookSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes passbookReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .camp-passbook-page {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .passbook-header {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 15px;
+  }
+
+  .passbook-art-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .passbook-art-ticket {
+    width: 165px;
+    height: 225px;
+  }
+
+  .passbook-art-ticket strong {
+    font-size: 35px;
+  }
+
+  .passbook-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .camp-passbook-page {
+    padding: 30px 5% 25px;
+  }
+
+  .passbook-header {
+    grid-template-columns: 1fr;
+    padding-top: 25px;
+  }
+
+  .passbook-header h1 {
+    font-size: 58px;
+    letter-spacing: -3px;
+  }
+
+  .passbook-hero-art {
+    min-height: 300px;
+  }
+
+  .passbook-summary {
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 55px;
+    padding: 22px 10px;
+  }
+
+  .passbook-summary-divider {
+    display: none;
+  }
+
+  .passbook-summary-note {
+    width: 100%;
+    margin: 5px 0 0;
+  }
+
+  .passbook-section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .passbook-ticket {
+    padding: 21px;
+  }
+
+  .ticket-perforation {
+    margin-right: -21px;
+    margin-left: -21px;
+  }
+
+  .passbook-empty {
+    padding: 40px 18px;
+  }
+
+  .passbook-empty h2 {
+    font-size: 31px;
+  }
+
+  .passbook-footer {
+    gap: 8px;
+  }
+
+  .passbook-footer p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camp-passbook-page *,
+  .camp-passbook-page *::before,
+  .camp-passbook-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

@@ -37,7 +37,9 @@ function EventDetails() {
     fetch("/api/events")
       .then((response) => {
         if (!response.ok) throw new Error("Failed to fetch event");
-        return response.json();
+        return response.json().catch(() => {
+       throw new Error("Invalid server response");
+       });
       })
       .then((data) => {
         if (!active) return;
@@ -137,7 +139,7 @@ function EventDetails() {
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(data.message || "Registration failed");
@@ -182,9 +184,17 @@ function EventDetails() {
     );
   }
 
-  const dateParts = String(event.date || "").split(" ");
-  const day = dateParts[0] || "—";
-  const month = dateParts[1]?.substring(0, 3).toUpperCase() || "CAMPUS";
+  const parsedDate = new Date(event.date);
+
+const day = Number.isNaN(parsedDate.getTime())
+  ? "—"
+  : String(parsedDate.getDate()).padStart(2, "0");
+
+const month = Number.isNaN(parsedDate.getTime())
+  ? "CAMPUS"
+  : parsedDate
+      .toLocaleString("en-US", { month: "short" })
+      .toUpperCase();
 
   return (
     <main className="event-details-page campulse-detail" ref={pageRef}>
@@ -311,7 +321,9 @@ function EventDetails() {
           <article className="detail-info-card detail-capacity-card">
             <span className="detail-info-icon">♧</span>
             <small>THE CROWD</small>
-            <strong>{registered} / {event.capacity}</strong>
+            <strong>
+  {registered} / {capacity > 0 ? capacity : "Unlimited"}
+</strong>
             <p>{isFull ? "All spots are taken" : "Students registered"}</p>
             {capacity > 0 && (
               <div className="detail-capacity-track">

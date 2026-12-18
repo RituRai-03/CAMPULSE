@@ -1,3 +1,4 @@
+
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Events from "./pages/Events";
@@ -8,82 +9,56 @@ import Register from "./pages/Register";
 import MyRegistrations from "./pages/MyRegistrations";
 
 function App() {
-
   const path = window.location.pathname;
 
-  const user = JSON.parse(
-    localStorage.getItem("campulseUser")
-  );
+  let user = null;
 
+  try {
+    user = JSON.parse(
+      localStorage.getItem("campulseUser") || "null"
+    );
+  } catch {
+    localStorage.removeItem("campulseUser");
+  }
 
-  // =========================
-  // ADMIN PROTECTION
-  // =========================
-
+  // Admin protection
   if (path === "/admin") {
-
-    if (
-      !user ||
-      user.role !== "admin"
-    ) {
-      window.location.href = "/login";
+    if (!user || user.role !== "admin") {
+      window.location.replace("/login");
       return null;
     }
-
   }
 
-
-  // =========================
-  // STUDENT PROTECTION
-  // =========================
-
+  // Student protection
   if (path === "/my-registrations") {
-
-    if (
-      !user ||
-      user.role !== "student"
-    ) {
-      window.location.href = "/login";
+    if (!user || user.role !== "student") {
+      window.location.replace("/login");
       return null;
     }
-
   }
 
+  const isAuthPage =
+    path === "/login" || path === "/register";
 
   return (
     <>
-      <Navbar />
+      {!isAuthPage && <Navbar />}
 
       {path === "/login" ? (
-
         <Login />
-
       ) : path === "/register" ? (
-
         <Register />
-
       ) : path === "/events" ? (
-
         <Events />
-
       ) : path === "/event" ? (
-
         <EventDetails />
-
       ) : path === "/my-registrations" ? (
-
         <MyRegistrations />
-
       ) : path === "/admin" ? (
-
         <Admin />
-
       ) : (
-
         <Home />
-
       )}
-
     </>
   );
 }

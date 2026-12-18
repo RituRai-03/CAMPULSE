@@ -190,11 +190,13 @@ function Login() {
         throw new Error(data.message || "Login failed");
       }
 
-      if (data.user.role !== role) {
-        throw new Error(
-          `This account is registered as ${data.user.role}.`
-        );
-      }
+    if (!data.user || data.user.role !== role) {
+  throw new Error(
+    data.user
+      ? `This account is registered as ${data.user.role}.`
+      : "Invalid login response."
+  );
+}
 
       localStorage.setItem(
         "campulseUser",
